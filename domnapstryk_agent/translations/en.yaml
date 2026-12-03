@@ -1,0 +1,10 @@
+configuration:
+  panel_url:
+    name: Panel URL (HTTPS)
+    description: HTTPS URL of the DomNaPstryk service panel.
+  agent_token:
+    name: Instance Token
+    description: Unique token generated in the panel for this Home Assistant instance.
+  interval_s:
+    name: Reporting interval (seconds)
+    description: How often the agent sends health diagnostics (15–3600 s).

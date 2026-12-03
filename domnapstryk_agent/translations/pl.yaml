@@ -1,0 +1,10 @@
+configuration:
+  panel_url:
+    name: Adres panelu (HTTPS)
+    description: Adres URL panelu DomNaPstryk (domyślnie https://domnapstryk.pl).
+  agent_token:
+    name: Token instalacji
+    description: Indywidualny token wygenerowany w panelu dla tej instalacji Home Assistant.
+  interval_s:
+    name: Interwał raportowania (sekundy)
+    description: Jak często agent wysyła raport diagnostyczny (15–3600 s).

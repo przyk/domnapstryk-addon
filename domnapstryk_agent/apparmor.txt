@@ -1,0 +1,34 @@
+#include <tunables/global>
+
+profile domnapstryk_agent flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  file,
+  signal (send) set=(kill,term,int,hup,cont),
+
+  # Capabilities strictly needed by run.sh / su-exec to stage options and drop root
+  capability chown,
+  capability dac_override,
+  capability fowner,
+  capability fsetid,
+  capability setgid,
+  capability setuid,
+
+  # Outbound TCP/UDP for HTTPS API, local Supervisor API, DNS, and TLS reverse tunnel
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+
+  # Explicit hardening denials
+  deny network raw,
+  deny network packet,
+  deny capability sys_admin,
+  deny capability sys_module,
+  deny capability sys_ptrace,
+  deny capability sys_rawio,
+  deny capability net_admin,
+  deny capability net_raw,
+  deny @{PROC}/kcore rwklx,
+  deny /sys/firmware/** rwklx,
+}
