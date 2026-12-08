@@ -1,0 +1,23 @@
+name: DomNaPstryk Agent
+version: "0.3.1"
+slug: domnapstryk_agent
+description: Bezpieczny agent diagnostyki i zdalnego dostępu dla instalacji pod opieką DomNaPstryk.
+url: https://domnapstryk.pl
+image: "ghcr.io/przyk/domnapstryk-agent"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+apparmor: true
+homeassistant_api: true
+map:
+  - homeassistant_config:rw
+options:
+  panel_url: "https://domnapstryk.pl"
+  interval_s: 60
+schema:
+  panel_url: url
+  agent_token: password?
+  interval_s: int(15,3600)
