@@ -1,0 +1,52 @@
+name: DomNaPstryk Agent
+version: "0.3.10"
+slug: domnapstryk_agent
+description: Lokalny silnik DomNaPstryk Host (MQTT/Zigbee2MQTT/OpenBeken + LAN API) oraz bezpieczny tunel dla Home Assistant.
+url: https://domnapstryk.pl
+image: "ghcr.io/przyk/domnapstryk-agent"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+apparmor: true
+homeassistant_api: true
+ports:
+  8124/tcp: 8124
+ports_description:
+  8124/tcp: DomNaPstryk Host LAN API
+map:
+  - homeassistant_config:rw
+options:
+  panel_url: "https://domnapstryk.pl"
+  interval_s: 60
+  inventory_interval_s: 3600
+  local_api_enabled: true
+  local_api_port: 8124
+  mqtt_enabled: false
+  mqtt_host: "core-mosquitto"
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  mqtt_base_topic: "zigbee2mqtt"
+  mqtt_tls: false
+  openbeken_enabled: true
+  openbeken_client_prefixes: "obk"
+schema:
+  panel_url: url
+  agent_token: password?
+  interval_s: int(15,3600)
+  inventory_interval_s: int(300,86400)?
+  local_api_enabled: bool?
+  local_api_port: port?
+  local_api_token: password?
+  mqtt_enabled: bool?
+  mqtt_host: str?
+  mqtt_port: int(1,65535)?
+  mqtt_username: str?
+  mqtt_password: password?
+  mqtt_base_topic: str?
+  mqtt_tls: bool?
+  openbeken_enabled: bool?
+  openbeken_client_prefixes: str?

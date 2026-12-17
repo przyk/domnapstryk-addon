@@ -1,0 +1,40 @@
+configuration:
+  panel_url:
+    name: Panel URL (HTTPS)
+    description: HTTPS URL of the DomNaPstryk service panel.
+  agent_token:
+    name: Instance Token
+    description: Unique token generated in the panel for this Home Assistant instance.
+  interval_s:
+    name: Reporting interval (seconds)
+    description: How often the agent sends health diagnostics (15–3600 s).
+  inventory_interval_s:
+    name: Canonical inventory interval (seconds)
+    description: How often the agent automatically refreshes the deduplicated Home Assistant/Zigbee2MQTT/OpenBeken device inventory (300–86400 s).
+  mqtt_enabled:
+    name: Enable direct Zigbee2MQTT control
+    description: Connect the edge agent directly to the local MQTT broker independently of Home Assistant Core.
+  mqtt_host:
+    name: MQTT host
+    description: Hostname or IP address of the local MQTT broker, for example core-mosquitto.
+  mqtt_port:
+    name: MQTT port
+    description: Local MQTT broker port, usually 1883 (or 8883 with TLS).
+  mqtt_username:
+    name: MQTT username
+    description: Username for the local MQTT broker. Leave empty only for anonymous local brokers.
+  mqtt_password:
+    name: MQTT password
+    description: Password for the local MQTT broker. It is never written to logs.
+  mqtt_base_topic:
+    name: Zigbee2MQTT base topic
+    description: Base topic configured in Zigbee2MQTT, normally zigbee2mqtt.
+  mqtt_tls:
+    name: Use MQTT TLS
+    description: Enable TLS for the local broker connection when the broker requires it.
+  openbeken_enabled:
+    name: Enable direct OpenBeken control
+    description: Discover OpenBeken devices and control them through the same local MQTT broker independently of Home Assistant Core.
+  openbeken_client_prefixes:
+    name: OpenBeken client prefixes
+    description: Comma-separated MQTT client-id prefixes used for passive discovery. Use * only when every root topic on the broker is trusted.
