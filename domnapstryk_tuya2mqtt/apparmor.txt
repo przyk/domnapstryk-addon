@@ -1,0 +1,53 @@
+#include <tunables/global>
+
+profile domnapstryk_tuya2mqtt flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  file,
+  signal (send,receive) set=(kill,term,int,hup,cont),
+
+  # run.sh prepares /data as root, then drops to the node user with su-exec.
+  capability chown,
+  capability dac_override,
+  capability fowner,
+  capability setgid,
+  capability setuid,
+
+  # MQTT broker, Tuya LAN devices, DNS, and optional MQTT TLS.
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+
+  # Explicit hardening denials
+  deny network raw,
+  deny network packet,
+  deny capability sys_admin,
+  deny capability sys_module,
+  deny capability sys_ptrace,
+  deny capability sys_rawio,
+  deny capability net_admin,
+  deny capability net_raw,
+
+  # Keep the container image read-only after build; only /data and tmp stay writable.
+  deny /app/** wl,
+  deny /bin/** wl,
+  deny /boot/** wl,
+  deny /etc/** wl,
+  deny /home/** wl,
+  deny /lib/** wl,
+  deny /lib64/** wl,
+  deny /media/** wl,
+  deny /mnt/** wl,
+  deny /opt/** wl,
+  deny /root/** wl,
+  deny /sbin/** wl,
+  deny /srv/** wl,
+  deny /sys/** wl,
+  deny /usr/** wl,
+  deny /var/** wl,
+  deny /proc/** wl,
+
+  deny @{PROC}/kcore rwklx,
+  deny /sys/firmware/** rwklx,
+}

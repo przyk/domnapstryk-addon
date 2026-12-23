@@ -1,0 +1,66 @@
+name: DomNaPstryk Agent
+version: "0.3.48"
+slug: domnapstryk_agent
+description: Bezpieczny agent diagnostyki i zdalnego dostępu dla instalacji pod opieką DomNaPstryk.
+url: https://domnapstryk.pl
+image: "ghcr.io/przyk/domnapstryk-agent"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+apparmor: true
+homeassistant_api: true
+hassio_api: true
+hassio_role: manager
+ports:
+  8124/tcp: 8124
+map:
+  - homeassistant_config:rw
+  - share:rw
+options:
+  panel_url: "https://domnapstryk.pl"
+  interval_s: 60
+  inventory_interval_s: 3600
+  mqtt_enabled: false
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  mqtt_base_topic: "zigbee2mqtt"
+  mqtt_tls: false
+  openbeken_enabled: true
+  openbeken_client_prefixes: "obk"
+  tuya2mqtt_enabled: false
+  tuya2mqtt_base_topic: "tuya2mqtt"
+  local_api_enabled: true
+  local_api_advertise_url: ""
+  local_api_token_share: false
+  homeconnect_client_id: ""
+  homeconnect_client_secret: ""
+  homeconnect_redirect_uri: ""
+  homeconnect_scopes: ""
+schema:
+  panel_url: url
+  agent_token: password?
+  interval_s: int(15,3600)
+  inventory_interval_s: int(300,86400)?
+  mqtt_enabled: bool?
+  mqtt_host: str?
+  mqtt_port: int(1,65535)?
+  mqtt_username: str?
+  mqtt_password: password?
+  mqtt_base_topic: str?
+  mqtt_tls: bool?
+  openbeken_enabled: bool?
+  openbeken_client_prefixes: str?
+  tuya2mqtt_enabled: bool?
+  tuya2mqtt_base_topic: str?
+  local_api_enabled: bool?
+  local_api_advertise_url: str?
+  local_api_token_share: bool?
+  homeconnect_client_id: str?
+  homeconnect_client_secret: password?
+  homeconnect_redirect_uri: str?
+  homeconnect_scopes: str?

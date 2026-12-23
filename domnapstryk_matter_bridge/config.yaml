@@ -1,0 +1,42 @@
+name: DomNaPstryk Matter Bridge
+version: "0.1.0"
+slug: domnapstryk_matter_bridge
+description: Eksperymentalny most Matter (matter.js) dla instalacji DomNaPstryk - udostępnia urządzenia edge w ekosystemie Matter.
+url: https://domnapstryk.pl
+image: "ghcr.io/przyk/domnapstryk-matter-bridge"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+init: false
+apparmor: true
+host_network: true
+map:
+  - type: share
+options:
+  agent_api_url: "http://127.0.0.1:8124"
+  api_token_file: "/share/domnapstryk/local_api_token"
+  allow_remote_api: false
+  api_timeout_ms: 8000
+  poll_interval_ms: 3000
+  max_endpoints: 128
+  command_min_interval_ms: 300
+  matter_port: 5540
+schema:
+  agent_api_url: url
+  api_token: password?
+  api_token_file: str?
+  allow_remote_api: bool?
+  api_timeout_ms: int(500,30000)?
+  poll_interval_ms: int(1000,60000)?
+  max_endpoints: int(1,256)?
+  command_min_interval_ms: int(0,10000)?
+  matter_port: int(1,65535)?
+  passcode: int(1,99999998)?
+  discriminator: int(0,4095)?
+  vendor_id: int(0,65535)?
+  product_id: int(0,65535)?
+  vendor_name: str?
+  product_name: str?
+  device_name: str?
