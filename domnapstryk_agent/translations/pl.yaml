@@ -1,0 +1,46 @@
+configuration:
+  panel_url:
+    name: Adres panelu (HTTPS)
+    description: Adres URL panelu DomNaPstryk (domyślnie https://domnapstryk.pl).
+  agent_token:
+    name: Token instalacji
+    description: Indywidualny token wygenerowany w panelu dla tej instalacji Home Assistant.
+  interval_s:
+    name: Interwał raportowania (sekundy)
+    description: Jak często agent wysyła raport diagnostyczny (15–3600 s).
+  inventory_interval_s:
+    name: Interwał kanonicznego inventory (sekundy)
+    description: Jak często agent automatycznie odświeża deduplikowane inventory urządzeń Home Assistant/Zigbee2MQTT/OpenBeken (300–86400 s).
+  mqtt_enabled:
+    name: Włącz bezpośrednie sterowanie Zigbee2MQTT
+    description: Połącz agenta edge bezpośrednio z lokalnym brokerem MQTT, niezależnie od Home Assistant Core.
+  mqtt_host:
+    name: Host MQTT
+    description: Nazwa hosta lub adres IP lokalnego brokera MQTT, na przykład core-mosquitto.
+  mqtt_port:
+    name: Port MQTT
+    description: Port lokalnego brokera MQTT, zwykle 1883 (albo 8883 z TLS).
+  mqtt_username:
+    name: Użytkownik MQTT
+    description: Nazwa użytkownika lokalnego brokera MQTT. Zostaw puste tylko dla anonimowego brokera lokalnego.
+  mqtt_password:
+    name: Hasło MQTT
+    description: Hasło lokalnego brokera MQTT. Nigdy nie jest zapisywane w logach.
+  mqtt_base_topic:
+    name: Bazowy temat Zigbee2MQTT
+    description: Base topic skonfigurowany w Zigbee2MQTT, zwykle zigbee2mqtt.
+  mqtt_tls:
+    name: Użyj TLS dla MQTT
+    description: Włącz TLS połączenia z lokalnym brokerem, jeśli broker go wymaga.
+  openbeken_enabled:
+    name: Włącz bezpośrednie sterowanie OpenBeken
+    description: Wykrywaj urządzenia OpenBeken i steruj nimi przez ten sam lokalny broker MQTT, niezależnie od Home Assistant Core.
+  openbeken_client_prefixes:
+    name: Prefiksy klientów OpenBeken
+    description: Rozdzielone przecinkami prefiksy client-id MQTT używane do pasywnego wykrywania. Użyj * tylko gdy wszystkie tematy root na brokerze są zaufane.
+  tuya2mqtt_enabled:
+    name: Włącz bezpośrednie sterowanie tuya2mqtt
+    description: Połącz agenta edge z lokalnym bridge'em tuya2mqtt na tym samym brokerze MQTT, niezależnie od Home Assistant Core.
+  tuya2mqtt_base_topic:
+    name: Bazowy temat tuya2mqtt
+    description: Bazowy temat publikowany przez bridge tuya2mqtt, zwykle tuya2mqtt.

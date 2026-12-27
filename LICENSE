@@ -1,0 +1,32 @@
+Copyright (c) 2026 DomNaPstryk (https://domnapstryk.pl).
+Wszelkie prawa zastrzeżone. / All rights reserved.
+
+LICENCJA UŻYTKOWANIA OPROGRAMOWANIA DOMNAPSTRYK AGENT
+
+1. Niniejsze repozytorium oraz powiązane obrazy kontenerowe ("Oprogramowanie")
+   stanowią własność intelektualną DomNaPstryk i są chronione przepisami prawa
+   autorskiego.
+2. Użytkownikom korzystającym z usług wdrożeniowych lub serwisowych DomNaPstryk
+   udziela się niewyłącznej, nieprzenoszalnej i bezpłatnej licencji wyłącznie na
+   pobranie, instalację i uruchamianie niezmodyfikowanego Oprogramowania w systemie
+   Home Assistant w celu współpracy z infrastrukturą DomNaPstryk.
+3. Zabrania się:
+   a) kopiowania, modyfikowania, rozpowszechniania lub udostępniania Oprogramowania
+      (w całości lub w części) pod własną marką lub w ramach usług konkurencyjnych,
+   b) dekompilacji, dezasemblacji, inżynierii wstecznej (reverse engineering) oraz
+      wydobywania kodu z obrazów kontenerowych, z wyjątkiem przypadków bezwzględnie
+      dozwolonych przez obowiązujące przepisy prawa,
+   c) wykorzystywania Oprogramowania do celów komercyjnych bez uprzedniej pisemnej
+      zgody DomNaPstryk.
+4. Oprogramowanie dostarczane jest w stanie "takim, w jakim jest" (AS IS), z
+   zastrzeżeniem warunków indywidualnej umowy serwisowej zawartej z DomNaPstryk.
+
+---
+
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Permission is granted solely to authorized clients of DomNaPstryk to install and
+execute the unmodified container images within Home Assistant OS for use with
+DomNaPstryk services. Unauthorized copying, redistribution, commercial reuse,
+modification, decompilation, or reverse engineering of the software or container
+images is strictly prohibited without prior written consent from DomNaPstryk.
