@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.51
+- **Sterowanie: akceptacja numerycznych wartości `mode` w `set`** — walidatory danych kontrolnych traktowały `mode` jak stringowy enum Zigbee, więc numeryczne tryby MIoT Xiaomi/Viomi (0/1/2) odrzucano z błędem 400 zanim dotarły do urządzenia. Klucz `mode` akceptuje teraz skończone liczby; semantykę per-źródło nadal wymuszają plany.
+
 ## 0.3.50
 - **Xiaomi Home: usługi preset wyłączone z dopasowania właściwości kanonicznych** — endpointy `prop/get`/`prop/set`/`action` w odpowiedziach plain JSON (bez koperty RC4) są obsługiwane jak w referencyjnym kliencie mijia-api, a usługi typu preset nie podmieniajają już dopasowania właściwości kanonicznych (np. włącznik/wyłącznik oczyszczacza powietrza).
 
