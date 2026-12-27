@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.50
+- **Xiaomi Home: usługi preset wyłączone z dopasowania właściwości kanonicznych** — endpointy `prop/get`/`prop/set`/`action` w odpowiedziach plain JSON (bez koperty RC4) są obsługiwane jak w referencyjnym kliencie mijia-api, a usługi typu preset nie podmieniajają już dopasowania właściwości kanonicznych (np. włącznik/wyłącznik oczyszczacza powietrza).
+
+## 0.3.49
+- **Xiaomi Home: akceptacja plain-JSON odpowiedzi miotspec** — część endpointów Xiaomi odpowiada na `prop/get`, `prop/set` i akcje zwykłym JSON-em zamiast koperty RC4; agent odrzucał to jako „invalid encrypted Xiaomi response", przez co oczyszczacze powietrza widniały, ale nie reagowały na sterowanie. Agent parsuje teraz odpowiedź jako JSON z fallbackiem na RC4, wysyła `datasource=1` na `prop/get` i akceptuje payloady słownikowe oraz `code=1` (zaakceptowane asynchronicznie).
+
 ## 0.3.48
 - **Mostek Matter jako dodatek HAOS** — nowa opcja `local_api_token_share` (domyślnie wyłączona) zapisuje token host-local API do `/share/domnapstryk/local_api_token` (0600), a add-on montuje katalog `share` z uprawnieniami zapisu. Dzięki temu dodatek DomNaPstryk Matter Bridge może autoryzować się w lokalnym API agenta bez ręcznego kopiowania tokenu. Plik jest publikowany przy starcie agenta; dodatek Matter czyta go przy każdym żądaniu, więc rotacja tokenu nie wymaga restartu mostka.
 
