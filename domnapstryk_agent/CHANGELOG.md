@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.52
+- **hOn: opóźnione zdarzenie otwartych drzwi** — zdarzenie `door_open` jest emitowane dopiero po 180 sekundach ciągłego otwarcia drzwi; zamknięcie wcześniej anuluje oczekujący alert, więc krótkie otwarcie lodówki nie powoduje powiadomienia.
+
 ## 0.3.51
 - **Sterowanie: akceptacja numerycznych wartości `mode` w `set`** — walidatory danych kontrolnych traktowały `mode` jak stringowy enum Zigbee, więc numeryczne tryby MIoT Xiaomi/Viomi (0/1/2) odrzucano z błędem 400 zanim dotarły do urządzenia. Klucz `mode` akceptuje teraz skończone liczby; semantykę per-źródło nadal wymuszają plany.
 
